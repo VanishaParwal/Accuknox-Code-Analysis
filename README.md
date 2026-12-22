@@ -47,7 +47,6 @@ Go to your repository: **Settings → Secrets and variables → Actions → New 
 | Secret Name | Description |
 |-------------|-------------|
 | `ACCUKNOX_TOKEN`    | Your AccuKnox API token for authentication |
-| `ACCUKNOX_ENDPOINT` | The AccuKnox API URL (e.g., `cspm.demo.accuknox.com`) |
 | `ACCUKNOX_LABEL`    | Label used to tag and group scan results |
 
 ---
@@ -82,7 +81,6 @@ jobs:
 
           # AccuKnox credentials
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
 
           # Common options
@@ -103,7 +101,7 @@ jobs:
 
 Each example below is a complete, copy-paste workflow. The **per-scanner** examples (one for each `scan_type`) show the minimal set of inputs for a single scan; the **unified** example runs everything in one step.
 
-All examples assume the following secrets are configured: `ACCUKNOX_TOKEN`, `ACCUKNOX_ENDPOINT`, `ACCUKNOX_LABEL`.
+All examples assume the following secrets are configured: `ACCUKNOX_TOKEN`, `ACCUKNOX_LABEL`.
 
 ### 1. SAST
 
@@ -122,7 +120,6 @@ jobs:
         with:
           scan_type: "sast"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           sast_severity: "HIGH,CRITICAL"
           soft_fail: true
@@ -145,7 +142,6 @@ jobs:
         with:
           scan_type: "sca"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           sca_severity: "HIGH,CRITICAL"
           soft_fail: true
@@ -170,7 +166,6 @@ jobs:
         with:
           scan_type: "secret"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           soft_fail: true
 ```
@@ -192,7 +187,6 @@ jobs:
         with:
           scan_type: "iac"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           soft_fail: true
 ```
@@ -214,7 +208,6 @@ jobs:
         with:
           scan_type: "ml"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           soft_fail: true
 ```
@@ -236,7 +229,6 @@ jobs:
         with:
           scan_type: "api-discovery"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           soft_fail: true
 ```
@@ -270,7 +262,6 @@ jobs:
         with:
           scan_type: "sbom"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           sbom_scan_type: "filesystem"
           sbom_scan_path: "."
@@ -303,7 +294,6 @@ jobs:
 
           # AccuKnox credentials
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
 
           # Common options
@@ -329,9 +319,8 @@ jobs:
 |-------|-------------|-------------------|---------|
 | `scan_type` | Scans to run (comma/space separated): `sast`, `sca`, `secret`, `iac`, `ml`, `api-discovery`, `sbom` | Required | — |
 | `accuknox_token` | API token for authenticating with AccuKnox SaaS | Required | — |
-| `accuknox_endpoint` | URL of the AccuKnox Console to push results | Required | — |
 | `accuknox_label` | Label used in AccuKnox SaaS to organise and identify results | Required | — |
-| `scanner_version` | Git tag of the `accuknox-aspm-scanner` binary to download (must include `sca`, `ml`, `api-discovery`) | Optional | `v0.14.7-rc.3` |
+| `scanner_version` | Git tag of the `accuknox-aspm-scanner` binary to download (must include `sca`, `ml`, `api-discovery`) | Optional | `v0.17.4` |
 | `soft_fail` | Prevent CI from failing on findings (applies to all scans) | Optional | `true` |
 | `upload_artifact` | Upload kept result files (`results*.json`, `results*.jsonl`) as a GitHub artifact | Optional | `false` |
 | `container_mode` | Run `sast`/`sca`/`secret`/`iac`/`sbom` in Docker instead of the cached local CLI tool binaries. `ml` and `api-discovery` always run in Docker regardless of this flag (no local binary exists for them). | Optional | `false` |

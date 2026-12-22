@@ -16,9 +16,6 @@ inputs:
   # ------------------------------------------------------------------
   # Common AccuKnox configuration
   # ------------------------------------------------------------------
-  accuknox_endpoint:
-    description: "AccuKnox CSPM panel endpoint URL"
-    required: true
   accuknox_token:
     description: "Token for authenticating with the AccuKnox CSPM panel"
     required: true
@@ -28,7 +25,7 @@ inputs:
   scanner_version:
     description: "Version (git tag) of the accuknox-aspm-scanner binary to download (must include the sca, ml, and api-discovery scanners)"
     required: false
-    default: "v0.14.7-rc.3"
+    default: "v0.17.4"
   soft_fail:
     description: "Do not return a non-zero exit code if a scan finds issues (applies to all scans)"
     required: false
@@ -193,7 +190,6 @@ runs:
       shell: bash
       env:
         SCAN_TYPE: ${{ inputs.scan_type }}
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         SCANNER_VERSION: ${{ inputs.scanner_version }}
@@ -201,8 +197,8 @@ runs:
         CONTAINER_MODE: ${{ inputs.container_mode }}
       run: |
         set -e
-        if [ -z "$ACCUKNOX_ENDPOINT" ] || [ -z "$ACCUKNOX_TOKEN" ] || [ -z "$ACCUKNOX_LABEL" ]; then
-          echo "ERROR: accuknox_endpoint, accuknox_token, and accuknox_label must be set!"
+        if [ -z "$ACCUKNOX_TOKEN" ] || [ -z "$ACCUKNOX_LABEL" ]; then
+          echo "ERROR: accuknox_token and accuknox_label must be set!"
           exit 1
         fi
 
@@ -413,7 +409,6 @@ runs:
       if: ${{ steps.setup.outputs.run_sast == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         COMMAND: ${{ inputs.sast_command }}
@@ -447,7 +442,6 @@ runs:
       if: ${{ steps.setup.outputs.run_sca == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         COMMAND: ${{ inputs.sca_command }}
@@ -478,7 +472,6 @@ runs:
       if: ${{ steps.setup.outputs.run_secret == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         COMMAND: ${{ inputs.secret_command }}
@@ -502,7 +495,6 @@ runs:
       if: ${{ steps.setup.outputs.run_iac == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         RAW_COMMAND: ${{ inputs.iac_command }}
@@ -546,7 +538,6 @@ runs:
       if: ${{ steps.setup.outputs.run_ml == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         COMMAND: ${{ inputs.ml_command }}
@@ -574,7 +565,6 @@ runs:
       if: ${{ steps.setup.outputs.run_api == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         COMMAND: ${{ inputs.api_command }}
@@ -594,7 +584,6 @@ runs:
       if: ${{ steps.setup.outputs.run_sbom == 'true' }}
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         SBOM_SCAN_TYPE: ${{ inputs.sbom_scan_type }}
